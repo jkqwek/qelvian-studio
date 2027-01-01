@@ -17,7 +17,8 @@ from core.project_manager import ProjectManager
 from ui.components.sidebar import Sidebar
 from ui.components.top_bar import TopBar
 from ui.components.dialogs import NewProjectDialog
-from ui.pages.dashboard_page import DashboardPage
+from ui.pages.dashboard.dashboard_page import DashboardPage
+from ui.pages.ui_designer import DesignerPage
 from ui.pages.placeholder_page import PlaceholderPage
 from ui.styles.colors import Colors
 
@@ -38,7 +39,6 @@ class MainWindow(QMainWindow):
         self.resize(1440, 900)
         self.setMinimumSize(1100, 700)
 
-        # Иконка приложения
         logo_path = IMAGES_DIR / "logo.png"
 
         if logo_path.exists():
@@ -47,7 +47,6 @@ class MainWindow(QMainWindow):
         self.setup_ui()
         self.connect_signals()
 
-        # Запуск в развёрнутом режиме
         self.showMaximized()
 
     def setup_ui(self):
@@ -87,12 +86,7 @@ class MainWindow(QMainWindow):
         self.page_widgets = {
             "dashboard": DashboardPage(),
 
-            "designer": PlaceholderPage(
-                "Visual Designer",
-                "Create beautiful desktop interfaces using "
-                "a visual drag-and-drop editor.",
-                "designer"
-            ),
+            "designer": DesignerPage(),
 
             "database": PlaceholderPage(
                 "Database",

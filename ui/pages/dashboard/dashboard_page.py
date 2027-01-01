@@ -26,12 +26,12 @@ from ui.styles.colors import Colors
 from ui.components.icons import get_icon
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 IMAGES_DIR = PROJECT_ROOT / "assets" / "images"
 
 
 def load_image(filename):
-    """Load an image from the assets directory."""
+    """Load an image from the project's assets directory."""
     path = IMAGES_DIR / filename
     pixmap = QPixmap(str(path))
 
@@ -90,7 +90,6 @@ class AnimatedCube(QWidget):
         center_x = self.width() / 2
         center_y = self.height() / 2 + float_offset
 
-        # Soft shadow
         shadow_y = 207
 
         shadow = QRadialGradient(
@@ -114,7 +113,6 @@ class AnimatedCube(QWidget):
             )
         )
 
-        # Cube
         scaled_pixmap = self.pixmap.scaled(
             205,
             195,
@@ -172,7 +170,6 @@ class BackgroundFrame(QFrame):
 
         painter.setClipPath(path)
 
-        # Background image
         if not self.background_pixmap.isNull() and not rect.isEmpty():
             scaled_pixmap = self.background_pixmap.scaled(
                 rect.size(),
@@ -189,7 +186,6 @@ class BackgroundFrame(QFrame):
                 scaled_pixmap
             )
 
-        # Dark overlay
         painter.fillPath(
             path,
             QColor(8, 18, 30, self.overlay_alpha)
@@ -233,7 +229,6 @@ class ClickableCard(QFrame):
             QPainter.RenderHint.SmoothPixmapTransform
         )
 
-        # Full card area
         rect = self.rect()
 
         path = QPainterPath()
@@ -245,13 +240,11 @@ class ClickableCard(QFrame):
 
         painter.setClipPath(path)
 
-        # Base background
         painter.fillPath(
             path,
             QColor(Colors.SURFACE)
         )
 
-        # Full-size background image
         if not self.background_pixmap.isNull():
             painter.drawPixmap(
                 rect,
@@ -259,13 +252,11 @@ class ClickableCard(QFrame):
                 self.background_pixmap.rect()
             )
 
-        # Dark overlay
         painter.fillPath(
             path,
             QColor(10, 22, 36, 155)
         )
 
-        # Hover border
         border_color = (
             QColor(Colors.ACCENT)
             if self.hovered
@@ -466,10 +457,6 @@ class DashboardPage(QWidget):
 
         return card
 
-    # ---------------------------------------------------------
-    # STATISTICS
-    # ---------------------------------------------------------
-
     def create_statistics_section(self):
         layout = QGridLayout()
         layout.setSpacing(15)
@@ -611,10 +598,6 @@ class DashboardPage(QWidget):
         )
 
         return card
-
-    # ---------------------------------------------------------
-    # START BUILDING
-    # ---------------------------------------------------------
 
     def create_tools_section(self):
         section = QVBoxLayout()
@@ -814,10 +797,6 @@ class DashboardPage(QWidget):
         )
 
         return card
-
-    # ---------------------------------------------------------
-    # RECENT PROJECTS
-    # ---------------------------------------------------------
 
     def create_recent_section(self):
         section = QVBoxLayout()
