@@ -140,7 +140,7 @@ class AnimatedCube(QWidget):
 
 
 class BackgroundFrame(QFrame):
-    """Rounded panel with a background image and overlay."""
+    """Rounded panel with a full-cover background image and overlay."""
 
     def __init__(self, image_name, overlay_alpha=85, parent=None):
         super().__init__(parent)
@@ -172,15 +172,26 @@ class BackgroundFrame(QFrame):
 
         painter.setClipPath(path)
 
-        if not self.background_pixmap.isNull():
-            painter.drawPixmap(
-                rect,
-                self.background_pixmap,
-                self.background_pixmap.rect()
+        # Background image
+        if not self.background_pixmap.isNull() and not rect.isEmpty():
+            scaled_pixmap = self.background_pixmap.scaled(
+                rect.size(),
+                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                Qt.TransformationMode.SmoothTransformation
             )
 
-        painter.fillRect(
-            rect,
+            x = rect.x() + (rect.width() - scaled_pixmap.width()) // 2
+            y = rect.y() + (rect.height() - scaled_pixmap.height()) // 2
+
+            painter.drawPixmap(
+                int(x),
+                int(y),
+                scaled_pixmap
+            )
+
+        # Dark overlay
+        painter.fillPath(
+            path,
             QColor(8, 18, 30, self.overlay_alpha)
         )
 
@@ -312,10 +323,6 @@ class DashboardPage(QWidget):
 
         self.main_layout.addStretch(1)
 
-    # ---------------------------------------------------------
-    # HERO
-    # ---------------------------------------------------------
-
     def create_hero(self):
         card = BackgroundFrame(
             "hero-background.png",
@@ -353,7 +360,7 @@ class DashboardPage(QWidget):
         eyebrow = QLabel("YOUR CREATIVE WORKSPACE")
         eyebrow.setStyleSheet(f"""
             color: {Colors.ACCENT_LIGHT};
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 750;
             letter-spacing: 1.6px;
         """)
@@ -364,7 +371,7 @@ class DashboardPage(QWidget):
         title.setTextFormat(Qt.TextFormat.RichText)
         title.setStyleSheet(f"""
             color: {Colors.TEXT};
-            font-size: 36px;
+            font-size: 39px;
             font-weight: 750;
         """)
 
@@ -376,7 +383,7 @@ class DashboardPage(QWidget):
         description.setMaximumWidth(510)
         description.setStyleSheet(f"""
             color: {Colors.TEXT_SECONDARY};
-            font-size: 15px;
+            font-size: 16px;
         """)
 
         buttons = QHBoxLayout()
@@ -384,7 +391,7 @@ class DashboardPage(QWidget):
 
         create_button = QPushButton("＋  Create project")
         create_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        create_button.setMinimumHeight(46)
+        create_button.setMinimumHeight(48)
 
         create_button.setStyleSheet(f"""
             QPushButton {{
@@ -393,7 +400,7 @@ class DashboardPage(QWidget):
                 border: none;
                 border-radius: 11px;
                 padding: 0 19px;
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 700;
             }}
 
@@ -413,7 +420,7 @@ class DashboardPage(QWidget):
         open_button = QPushButton("  Open project")
         open_button.setIcon(get_icon("folder", Colors.TEXT))
         open_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        open_button.setMinimumHeight(46)
+        open_button.setMinimumHeight(48)
 
         open_button.setStyleSheet(f"""
             QPushButton {{
@@ -422,7 +429,7 @@ class DashboardPage(QWidget):
                 border: 1px solid {Colors.BORDER};
                 border-radius: 11px;
                 padding: 0 17px;
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 600;
             }}
 
@@ -505,7 +512,7 @@ class DashboardPage(QWidget):
     def create_stat(self, title, value, description, icon_name):
         card = QFrame()
         card.setObjectName("StatCard")
-        card.setMinimumHeight(112)
+        card.setMinimumHeight(118)
 
         card.setStyleSheet(f"""
             QFrame#StatCard {{
@@ -545,7 +552,7 @@ class DashboardPage(QWidget):
             get_icon(
                 icon_name,
                 Colors.ACCENT_LIGHT
-            ).pixmap(31, 31)
+            ).pixmap(33, 33)
         )
 
         icon_layout.addWidget(icon)
@@ -556,7 +563,7 @@ class DashboardPage(QWidget):
         name = QLabel(title)
         name.setStyleSheet(f"""
             color: {Colors.TEXT_SECONDARY};
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 750;
             letter-spacing: 1px;
         """)
@@ -564,14 +571,14 @@ class DashboardPage(QWidget):
         number = QLabel(value)
         number.setStyleSheet(f"""
             color: {Colors.TEXT};
-            font-size: 27px;
+            font-size: 30px;
             font-weight: 750;
         """)
 
         hint = QLabel(description)
         hint.setStyleSheet(f"""
             color: {Colors.TEXT_MUTED};
-            font-size: 11px;
+            font-size: 13px;
         """)
 
         text_layout.addWidget(name)
@@ -586,7 +593,7 @@ class DashboardPage(QWidget):
             get_icon(
                 "arrow",
                 Colors.ACCENT_LIGHT
-            ).pixmap(17, 17)
+            ).pixmap(18, 18)
         )
 
         arrow.setStyleSheet("""
@@ -618,14 +625,14 @@ class DashboardPage(QWidget):
         title = QLabel("Start building")
         title.setStyleSheet(f"""
             color: {Colors.TEXT};
-            font-size: 21px;
+            font-size: 23px;
             font-weight: 750;
         """)
 
         explore = QLabel("Explore your workspace  →")
         explore.setStyleSheet(f"""
             color: {Colors.ACCENT};
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 650;
         """)
 
@@ -680,7 +687,7 @@ class DashboardPage(QWidget):
 
     def create_tool(self, icon_name, title, description, page, number):
         card = ClickableCard()
-        card.setMinimumHeight(125)
+        card.setMinimumHeight(135)
 
         card.setSizePolicy(
             QSizePolicy.Policy.Expanding,
@@ -724,7 +731,7 @@ class DashboardPage(QWidget):
             get_icon(
                 icon_name,
                 Colors.ACCENT_LIGHT
-            ).pixmap(35, 35)
+            ).pixmap(37, 37)
         )
 
         icon_layout.addWidget(icon)
@@ -735,7 +742,7 @@ class DashboardPage(QWidget):
         name = QLabel(title)
         name.setStyleSheet(f"""
             color: {Colors.TEXT};
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 750;
         """)
 
@@ -743,7 +750,7 @@ class DashboardPage(QWidget):
         description_label.setWordWrap(True)
         description_label.setStyleSheet(f"""
             color: {Colors.TEXT_SECONDARY};
-            font-size: 11px;
+            font-size: 13px;
         """)
 
         text_layout.addStretch()
@@ -763,7 +770,7 @@ class DashboardPage(QWidget):
             background-color: rgba(22, 67, 96, 220);
             border: none;
             border-radius: 12px;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 750;
         """)
 
@@ -783,7 +790,7 @@ class DashboardPage(QWidget):
             get_icon(
                 "arrow",
                 Colors.ACCENT_LIGHT
-            ).pixmap(16, 16)
+            ).pixmap(18, 18)
         )
 
         arrow.setStyleSheet("""
@@ -821,14 +828,14 @@ class DashboardPage(QWidget):
         title = QLabel("Recent projects")
         title.setStyleSheet(f"""
             color: {Colors.TEXT};
-            font-size: 21px;
+            font-size: 23px;
             font-weight: 750;
         """)
 
         view_all = QLabel("View all  →")
         view_all.setStyleSheet(f"""
             color: {Colors.ACCENT};
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 650;
         """)
 
@@ -840,7 +847,7 @@ class DashboardPage(QWidget):
 
         empty_card = QFrame()
         empty_card.setObjectName("RecentProjectsCard")
-        empty_card.setMinimumHeight(125)
+        empty_card.setMinimumHeight(135)
 
         empty_card.setStyleSheet(f"""
             QFrame#RecentProjectsCard {{
@@ -888,7 +895,7 @@ class DashboardPage(QWidget):
         empty_title = QLabel("No projects yet")
         empty_title.setStyleSheet(f"""
             color: {Colors.TEXT};
-            font-size: 15px;
+            font-size: 17px;
             font-weight: 750;
         """)
 
@@ -898,7 +905,7 @@ class DashboardPage(QWidget):
         empty_description.setWordWrap(True)
         empty_description.setStyleSheet(f"""
             color: {Colors.TEXT_SECONDARY};
-            font-size: 12px;
+            font-size: 14px;
         """)
 
         text_layout.addStretch()
@@ -908,7 +915,7 @@ class DashboardPage(QWidget):
 
         create_button = QPushButton("＋  Create project")
         create_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        create_button.setMinimumHeight(45)
+        create_button.setMinimumHeight(48)
 
         create_button.setStyleSheet(f"""
             QPushButton {{
@@ -917,7 +924,7 @@ class DashboardPage(QWidget):
                 border: none;
                 border-radius: 11px;
                 padding: 0 18px;
-                font-size: 12px;
+                font-size: 14px;
                 font-weight: 700;
             }}
 

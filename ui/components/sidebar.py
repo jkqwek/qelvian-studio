@@ -107,7 +107,7 @@ class Sidebar(QWidget):
                 background-color: {Colors.ACCENT};
                 color: white;
                 border-radius: 11px;
-                font-size: 22px;
+                font-size: 23px;
                 font-weight: 800;
             """)
 
@@ -117,7 +117,7 @@ class Sidebar(QWidget):
         name = QLabel("Qelvian")
         name.setStyleSheet("""
             background: transparent;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 750;
             color: #F4F2FA;
         """)
@@ -126,7 +126,7 @@ class Sidebar(QWidget):
         version.setStyleSheet(f"""
             background: transparent;
             color: {Colors.TEXT_MUTED};
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 650;
             letter-spacing: 1.5px;
         """)
@@ -176,7 +176,7 @@ class Sidebar(QWidget):
             get_icon(
                 "sparkles",
                 Colors.ACCENT_LIGHT
-            ).pixmap(17, 17)
+            ).pixmap(18, 18)
         )
         footer_icon.setStyleSheet("background: transparent;")
 
@@ -184,7 +184,7 @@ class Sidebar(QWidget):
         footer_text.setStyleSheet(f"""
             background: transparent;
             color: {Colors.TEXT_SECONDARY};
-            font-size: 12px;
+            font-size: 13px;
         """)
 
         footer.addWidget(footer_icon)
@@ -200,7 +200,7 @@ class Sidebar(QWidget):
         label.setStyleSheet(f"""
             background: transparent;
             color: {Colors.TEXT_MUTED};
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 750;
             letter-spacing: 1.4px;
             padding-left: 10px;
@@ -212,11 +212,11 @@ class Sidebar(QWidget):
     def add_navigation(self, layout, key, text):
         button = QPushButton(text)
 
-        button.setIcon(get_icon(key, Colors.TEXT_SECONDARY, 18))
-        button.setIconSize(QSize(18, 18))
+        button.setIcon(get_icon(key, Colors.TEXT_SECONDARY, 19))
+        button.setIconSize(QSize(19, 19))
 
         button.setCursor(Qt.CursorShape.PointingHandCursor)
-        button.setMinimumHeight(43)
+        button.setMinimumHeight(45)
         button.setCheckable(True)
 
         button.setStyleSheet(f"""
@@ -227,7 +227,7 @@ class Sidebar(QWidget):
                 color: {Colors.TEXT_SECONDARY};
                 background-color: transparent;
                 border: 1px solid transparent;
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 500;
                 spacing: 12px;
             }}
